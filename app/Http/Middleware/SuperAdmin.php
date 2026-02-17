@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class SuperAdmin
+{
+    public function handle(Request $request, Closure $next)
+    {
+       
+        // Si no hay usuario autenticado o el rol no es SuperAdmin
+       if (!Auth::check() || Auth::user()->rol->nombre !== 'SuperAdmin') {
+       return redirect()->route('dashboard')->with('error', 'No tienes permisos');
+    }
+  
+        return $next($request);
+    }
+}
